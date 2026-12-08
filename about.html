@@ -24,18 +24,141 @@
     </nav>
   </header>
 
-  <main class="container page-content">
-    <section class="content-section">
-      <p class="eyebrow">A little about me</p>
-      <h1>About</h1>
-      <p class="lead">I’m a university student exploring how thoughtful design and technology can solve everyday problems.</p>
-      <p>This is a placeholder for a longer introduction. You can add your background, interests, skills, and what you hope to learn here.</p>
+  <main class="container page-content about-page">
+    <section class="about-hero-card" aria-labelledby="about-title">
+      <div class="about-portrait">
+        <img src="images/Shams.jpeg" alt="Portrait of Shams Novruz">
+      </div>
+      <div class="about-intro">
+        <p class="about-eyebrow">Get to Know Me</p>
+        <h1 id="about-title">Hi, I'm Shams Novruz</h1>
+        <p class="about-lead">I am a first-year Mathematics student at ADA University. I am interested in developing my analytical thinking, improving my problem-solving skills, and gaining new academic knowledge.</p>
+        <dl class="about-stats">
+          <div class="about-stat">
+            <dt>Major</dt>
+            <dd>BSc Mathematics</dd>
+          </div>
+          <div class="about-stat">
+            <dt>University</dt>
+            <dd>ADA University</dd>
+          </div>
+          <div class="about-stat">
+            <dt>Year</dt>
+            <dd>First Year</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="education-title">
+      <div class="about-section-heading">
+        <p class="about-eyebrow">Learning &amp; growth</p>
+        <h2 id="education-title">Education &amp; Academic Journey</h2>
+      </div>
+      <div class="about-panel">
+        <ol class="about-timeline">
+          <li class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <time class="timeline-label" datetime="2026">2026</time>
+              <p>Started my Bachelor of Science in Mathematics at ADA University.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <span class="timeline-label">Academic background</span>
+              <p>Successfully completed Azerbaijan's university admission examination with a score of 650.4 out of 700.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <span class="timeline-label">English proficiency</span>
+              <p>IELTS overall band score of 6.5.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="achievements-title">
+      <div class="about-section-heading">
+        <p class="about-eyebrow">Milestones</p>
+        <h2 id="achievements-title">Academic Achievements</h2>
+      </div>
+      <div class="achievement-grid">
+        <article class="achievement-card">
+          <span class="achievement-mark" aria-hidden="true">✦</span>
+          <div>
+            <h3>IELTS Certificate</h3>
+            <p>Overall Band Score</p>
+          </div>
+          <strong class="achievement-score">6.5</strong>
+        </article>
+        <article class="achievement-card">
+          <span class="achievement-mark" aria-hidden="true">✦</span>
+          <div>
+            <h3>DİM Admission Score</h3>
+            <p>University admission examination</p>
+          </div>
+          <strong class="achievement-score">650.4 <span>/ 700</span></strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="skills-title">
+      <div class="about-section-heading">
+        <p class="about-eyebrow">What I bring</p>
+        <h2 id="skills-title">Skills &amp; Academic Strengths</h2>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card skill-card-math">
+          <span class="skill-icon" aria-hidden="true">∑</span>
+          <h3>Mathematics &amp; Problem Solving</h3>
+          <ul class="skill-list">
+            <li>Mathematical Thinking</li>
+            <li>Analytical Thinking</li>
+            <li>Problem-Solving</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
+          <h3>Programming &amp; Technology</h3>
+          <ul class="skill-list">
+            <li>Basic Python</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <span class="skill-icon" aria-hidden="true">◈</span>
+          <h3>Digital Skills</h3>
+          <ul class="skill-list">
+            <li>Microsoft Excel</li>
+            <li>Data Organization</li>
+            <li>Presentation Skills</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-cta" aria-label="Explore more">
+      <div>
+        <p class="about-eyebrow">More to explore</p>
+        <p class="about-cta-copy">Thank you for visiting my portfolio. Feel free to explore my projects and learn more about my academic journey.</p>
+      </div>
+      <div class="about-cta-actions">
+        <a class="button" href="projects.html">View My Projects</a>
+        <a class="button button-secondary" href="index.html">Back to Home</a>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-content">
-      <p>&copy; <span data-current-year></span> Your Name. All rights reserved.</p>
+      <p>&copy; <span data-current-year></span> Shams Novruz. All rights reserved.</p>
       <a class="github-link" href="https://github.com/ShamsNovruz/ShamsNovruz.github.io" aria-label="Visit my GitHub repository">
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.74 2.48 3.93 1.76.1-.72.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
