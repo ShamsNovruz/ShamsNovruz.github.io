@@ -100,7 +100,36 @@ button:focus-visible {
 }
 
 .hero {
-  max-width: 760px;
+  display: grid;
+  max-width: none;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+
+.hero-photo {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-photo img {
+  display: block;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  border: 6px solid var(--color-surface);
+  border-radius: 50%;
+  box-shadow: 0 12px 36px rgb(32 40 58 / 12%);
+  object-fit: cover;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .eyebrow {
@@ -156,7 +185,17 @@ h2 {
 
 .button:hover {
   transform: translateY(-2px);
-  background: #3448c1;
+  filter: brightness(0.92);
+}
+
+.button-secondary {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.button-secondary:hover {
+  background: var(--color-background);
 }
 
 .project-grid {
@@ -240,6 +279,21 @@ h2 {
 
   .menu-toggle {
     display: block;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 3rem 4rem;
+    text-align: center;
+  }
+
+  .hero-photo img {
+    width: min(68vw, 240px);
+  }
+
+  .hero-actions {
+    justify-content: center;
   }
 
   .nav-links {
