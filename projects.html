@@ -1,29 +1,383 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A selection of my projects.">
-  <title>Projects | Personal Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projects by Shams Novruz — first-year Mathematics student at ADA University.">
+
+  <title>My Projects | Shams Novruz</title>
+
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #e98bab;
+      --dark-pink: #ce6388;
+      --light-pink: #fff0f5;
+      --pale-pink: #fff8fa;
+      --text: #49343e;
+      --muted: #806d76;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fff9fb;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      margin: 0;
+    }
+
+    /* NAVIGATION */
+
+    .site-header {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #f8dce6;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navigation {
+      max-width: 1150px;
+      margin: auto;
+      padding: 20px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      color: var(--dark-pink);
+      font-size: 22px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .navigation-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .navigation-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .navigation-links a:hover,
+    .navigation-links a[aria-current="page"] {
+      color: var(--dark-pink);
+    }
+
+    /* PAGE */
+
+    .page-content {
+      max-width: 1150px;
+      margin: auto;
+      padding: 60px 25px 100px;
+    }
+
+    /* INTRO */
+
+    .projects-intro {
+      position: relative;
+      text-align: center;
+      padding: 75px 25px;
+      margin-bottom: 65px;
+      border-radius: 35px;
+      background: linear-gradient(135deg, #ffe4ed, #fff2f6, #fce0ed);
+      overflow: hidden;
+    }
+
+    .projects-badge {
+      display: inline-block;
+      background: white;
+      color: var(--dark-pink);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .projects-intro h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 65px);
+      color: #a94f72;
+      margin: 20px 0;
+    }
+
+    .projects-intro > p:not(.projects-badge) {
+      max-width: 680px;
+      margin: auto;
+      color: #795e6b;
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .intro-orbit {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border: 2px solid rgba(206,99,136,0.2);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .intro-orbit-one {
+      top: -55px;
+      left: -35px;
+    }
+
+    .intro-orbit-two {
+      bottom: -65px;
+      right: -35px;
+    }
+
+    /* PROJECT CARDS */
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 35px;
+      padding: 35px;
+      background: white;
+      border: 1px solid #f5dce5;
+      border-radius: 28px;
+      box-shadow: 0 10px 35px rgba(173, 94, 125, 0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(173, 94, 125, 0.14);
+    }
+
+    .project-card-coral {
+      border-left: 6px solid #e99bb4;
+    }
+
+    .project-card-lavender {
+      border-left: 6px solid #c69fce;
+    }
+
+    .project-card-mint {
+      border-left: 6px solid #a8cbbd;
+    }
+
+    .project-number {
+      color: var(--dark-pink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .project-number span {
+      color: #d9a5b8;
+      margin: 0 5px;
+    }
+
+    .project-copy h2 {
+      font-family: 'Playfair Display', serif;
+      color: #75445a;
+      font-size: 30px;
+      line-height: 1.3;
+      margin: 0 0 16px;
+    }
+
+    .project-description {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* TAGS */
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding: 0;
+      margin-top: 22px;
+      list-style: none;
+    }
+
+    .project-tags li {
+      background: #fff0f5;
+      color: #b65d7e;
+      padding: 8px 13px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* PROJECT IMAGES */
+
+    .project-media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .project-media {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .project-media figcaption {
+      color: #bd7791;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .project-image-frame {
+      width: 100%;
+      height: 190px;
+      overflow: hidden;
+      border-radius: 17px;
+      background: #ffeaf1;
+    }
+
+    .project-image-frame img,
+    .video-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .project-image-frame:hover img,
+    .video-preview:hover img {
+      transform: scale(1.06);
+    }
+
+    /* VIDEO */
+
+    .video-preview {
+      height: 190px;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      border-radius: 17px;
+      background: #ffeaf1;
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.93);
+      border-radius: 50%;
+      font-size: 18px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+
+    .video-preview:hover .play-button {
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-media-grid {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .navigation {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .navigation-links {
+        gap: 22px;
+      }
+
+      .page-content {
+        padding: 30px 15px 60px;
+      }
+
+      .projects-intro {
+        padding: 55px 18px;
+        border-radius: 25px;
+        margin-bottom: 40px;
+      }
+
+      .project-card {
+        padding: 23px 18px;
+        border-radius: 22px;
+      }
+
+      .project-copy h2 {
+        font-size: 25px;
+      }
+
+      .project-media-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .project-image-frame,
+      .video-preview {
+        height: 220px;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
 </head>
+
 <body>
+
   <header class="site-header">
-    <nav class="site-nav container" aria-label="Main navigation">
-      <a class="brand" href="index.html">My Portfolio</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
-        <span class="sr-only">Toggle navigation</span>
-        <span aria-hidden="true">☰</span>
-      </button>
-      <ul class="nav-links" id="primary-menu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html" aria-current="page">Projects</a></li>
-      </ul>
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html">Shams Novruz ♡</a>
+
+      <div class="navigation-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+      </div>
     </nav>
   </header>
 
+<<<<<<< HEAD
   <main class="container page-content projects-page">
     <section class="projects-intro" aria-labelledby="projects-title">
       <p class="projects-badge">Creative &amp; Tech Showcase</p>
@@ -109,9 +463,209 @@
           </figure>
         </div>
       </article>
+=======
+  <main class="page-content projects-page">
+
+    <section class="projects-intro" aria-labelledby="projects-title">
+
+      <p class="projects-badge">✦ Creative & STEM Showcase ✦</p>
+
+      <h1 id="projects-title">My Projects</h1>
+
+      <p>
+        As a first-year Mathematics student at ADA University,
+        I enjoy combining analytical thinking with hands-on builds—
+        from testing digital logic circuits and programming robots
+        to hosting interactive AI sessions for school students.
+      </p>
+
+      <span class="intro-orbit intro-orbit-one" aria-hidden="true"></span>
+      <span class="intro-orbit intro-orbit-two" aria-hidden="true"></span>
+
+>>>>>>> ce33bd100f6759cb07e0cd69d4c20ab3584193b3
     </section>
+
+    <section class="projects-list" aria-label="Featured projects">
+
+      <!-- PROJECT 1 -->
+
+      <article class="project-card project-card-coral">
+
+        <div class="project-copy">
+
+          <p class="project-number">PROJECT 01 / HARDWARE</p>
+
+          <h2>Digital Logic Gate Circuit</h2>
+
+          <p class="project-description">
+            Building and testing a breadboard logic gate circuit,
+            verifying input/output behavior with LEDs and components,
+            and documenting how digital signals work in practice.
+          </p>
+
+          <ul class="project-tags">
+            <li>Hardware</li>
+            <li>Breadboard</li>
+            <li>Digital Logic</li>
+          </ul>
+
+        </div>
+
+        <div class="project-media-grid">
+
+          <figure class="project-media">
+            <figcaption>PROJECT PHOTO</figcaption>
+
+            <div class="project-image-frame">
+              <img
+                src="images/digital-logic-circuit.jpeg"
+                alt="Digital logic gate circuit built on a breadboard"
+                loading="lazy">
+            </div>
+          </figure>
+
+          <figure class="project-media">
+            <figcaption>YOUTUBE VIDEO</figcaption>
+
+            <a class="video-preview"
+               href="https://youtu.be/rimhCHngNF4?si=liEy3EovL06OdcDZ"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <img
+                src="https://img.youtube.com/vi/rimhCHngNF4/hqdefault.jpg"
+                alt="Digital Logic Gate Circuit video"
+                loading="lazy">
+
+              <span class="play-button">▶</span>
+            </a>
+          </figure>
+
+        </div>
+
+      </article>
+
+      <!-- PROJECT 2 -->
+
+      <article class="project-card project-card-lavender">
+
+        <div class="project-copy">
+
+          <p class="project-number">PROJECT 02 / EDUCATION & AI</p>
+
+          <h2>Hour of AI</h2>
+
+          <p class="project-description">
+            Hosting and facilitating interactive artificial
+            intelligence workshops for school students to introduce
+            foundational AI concepts through engaging activities.
+          </p>
+
+          <ul class="project-tags">
+            <li>Artificial Intelligence</li>
+            <li>Outreach</li>
+            <li>Education</li>
+          </ul>
+
+        </div>
+
+        <div class="project-media-grid">
+
+          <figure class="project-media">
+            <figcaption>PROJECT PHOTO</figcaption>
+
+            <div class="project-image-frame">
+              <img
+                src="images/project2sekil.jpeg"
+                alt="Hour of AI interactive workshop session"
+                loading="lazy">
+            </div>
+          </figure>
+
+          <figure class="project-media">
+            <figcaption>YOUTUBE VIDEO</figcaption>
+
+            <a class="video-preview"
+               href="https://youtu.be/8TAT2Y0SbP4?si=Pb1uV84wpKHgUN6b"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <img
+                src="https://img.youtube.com/vi/8TAT2Y0SbP4/hqdefault.jpg"
+                alt="Hour of AI video"
+                loading="lazy">
+
+              <span class="play-button">▶</span>
+            </a>
+          </figure>
+
+        </div>
+
+      </article>
+
+      <!-- PROJECT 3 -->
+
+      <article class="project-card project-card-mint">
+
+        <div class="project-copy">
+
+          <p class="project-number">PROJECT 03 / ROBOTICS</p>
+
+          <h2>Autonomous Path-Following Robot</h2>
+
+          <p class="project-description">
+            Designing, programming, and testing an autonomous robot
+            with teammates to follow a path reliably using sensor
+            feedback and logic.
+          </p>
+
+          <ul class="project-tags">
+            <li>Robotics</li>
+            <li>Programming</li>
+            <li>Teamwork</li>
+          </ul>
+
+        </div>
+
+        <div class="project-media-grid">
+
+          <figure class="project-media">
+            <figcaption>PROJECT PHOTO</figcaption>
+
+            <div class="project-image-frame">
+              <img
+                src="images/project3sekil.jpeg"
+                alt="Autonomous path-following robot during testing"
+                loading="lazy">
+            </div>
+          </figure>
+
+          <figure class="project-media">
+            <figcaption>YOUTUBE VIDEO</figcaption>
+
+            <a class="video-preview"
+               href="https://youtu.be/hgvsBvRmlqw?si=NRHxR7i_nBcgjaMy"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <img
+                src="https://img.youtube.com/vi/hgvsBvRmlqw/hqdefault.jpg"
+                alt="Autonomous Path-Following Robot video"
+                loading="lazy">
+
+              <span class="play-button">▶</span>
+            </a>
+          </figure>
+
+        </div>
+
+      </article>
+
+    </section>
+
   </main>
 
+<<<<<<< HEAD
   <footer class="site-footer">
     <div class="container footer-content">
       <p>&copy; <span data-current-year></span> Shams Novruz. All rights reserved.</p>
@@ -123,5 +677,7 @@
       </a>
     </div>
   </footer>
+=======
+>>>>>>> ce33bd100f6759cb07e0cd69d4c20ab3584193b3
 </body>
 </html>
