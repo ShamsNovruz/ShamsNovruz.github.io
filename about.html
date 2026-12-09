@@ -1,171 +1,1046 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Learn more about me and my interests.">
-  <title>About | Personal Portfolio</title>
+  <meta name="description" content="Learn more about Shams Novruz, a Mathematics student at ADA University.">
+
+  <title>About Me | Shams Novruz</title>
+
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #e98bab;
+      --dark-pink: #ce6388;
+      --light-pink: #fff0f5;
+      --pale-pink: #fff8fa;
+      --text: #49343e;
+      --muted: #806d76;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #fff9fb;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* NAVIGATION */
+
+    .site-header {
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #f8dce6;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-nav {
+      max-width: 1150px;
+      margin: auto;
+      padding: 19px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      color: var(--dark-pink) !important;
+      font-size: 22px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--dark-pink);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--light-pink);
+      color: var(--dark-pink);
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* MAIN CONTAINER */
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding-left: 25px;
+      padding-right: 25px;
+    }
+
+    .page-content {
+      padding-top: 55px;
+      padding-bottom: 90px;
+    }
+
+    /* HERO */
+
+    .about-hero-card {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 55px;
+      align-items: center;
+      padding: 55px;
+      background: linear-gradient(135deg, #ffe5ee, #fff4f7, #fbdce8);
+      border-radius: 35px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-portrait {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      margin: auto;
+      z-index: 1;
+    }
+
+    .about-portrait::before {
+      content: "";
+      position: absolute;
+      inset: -13px;
+      border: 2px solid #e9a1b9;
+      border-radius: 28px;
+      transform: rotate(-5deg);
+    }
+
+    .about-portrait::after {
+      content: "✿";
+      position: absolute;
+      top: -30px;
+      right: -27px;
+      font-size: 48px;
+      color: #d77b9b;
+    }
+
+    .about-portrait img {
+      width: 100%;
+      height: 370px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-radius: 23px;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(173,94,125,0.16);
+    }
+
+    .about-intro {
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-eyebrow {
+      color: var(--dark-pink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .about-intro h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(35px, 5vw, 52px);
+      line-height: 1.2;
+      color: #a94f72;
+      margin: 0 0 20px;
+    }
+
+    .about-lead {
+      color: #795e6b;
+      font-size: 15px;
+      line-height: 2;
+      max-width: 600px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .about-stat {
+      background: rgba(255,255,255,0.75);
+      padding: 16px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+
+    .about-stat dt {
+      color: var(--dark-pink);
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .about-stat dd {
+      color: #684555;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* SECTION HEADINGS */
+
+    .about-section {
+      margin-top: 75px;
+    }
+
+    .about-section-heading {
+      margin-bottom: 25px;
+    }
+
+    .about-section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(27px, 4vw, 36px);
+      color: #854b64;
+      margin: 0;
+    }
+
+    /* TIMELINE */
+
+    .about-panel {
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      border: 1px solid #f5dce5;
+      box-shadow: 0 10px 30px rgba(173,94,125,0.06);
+    }
+
+    .about-timeline {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      position: relative;
+    }
+
+    .about-timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 12px;
+      bottom: 15px;
+      width: 2px;
+      background: #f3c5d5;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 40px;
+      padding-bottom: 30px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 18px;
+      height: 18px;
+      background: #e98bab;
+      border: 4px solid #ffe6ef;
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .timeline-label {
+      display: inline-block;
+      background: #fff0f5;
+      color: var(--dark-pink);
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .timeline-content p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* ACHIEVEMENTS */
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .achievement-card {
+      background: white;
+      border: 1px solid #f5dce5;
+      border-radius: 23px;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      box-shadow: 0 8px 25px rgba(173,94,125,0.06);
+      transition: 0.3s;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(173,94,125,0.12);
+    }
+
+    .achievement-mark {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: #ffe8f0;
+      color: var(--dark-pink);
+      font-size: 24px;
+    }
+
+    .achievement-card h3 {
+      font-size: 15px;
+      color: #75445a;
+      margin: 0 0 6px;
+    }
+
+    .achievement-card p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .achievement-score {
+      color: var(--dark-pink);
+      font-size: 27px;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .achievement-score span {
+      font-size: 13px;
+      color: #b58c9c;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: white;
+      padding: 28px;
+      border: 1px solid #f5dce5;
+      border-radius: 24px;
+      box-shadow: 0 8px 25px rgba(173,94,125,0.06);
+      transition: 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: #e9a1b9;
+    }
+
+    .skill-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      background: #ffeaf1;
+      border-radius: 16px;
+      color: var(--dark-pink);
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .skill-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      color: #75445a;
+      margin: 0 0 18px;
+    }
+
+    .skill-list {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .skill-list li {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f8e8ee;
+    }
+
+    .skill-list li:last-child {
+      border-bottom: none;
+    }
+
+    .skill-list li::before {
+      content: "✦";
+      color: var(--pink);
+      margin-right: 9px;
+    }
+
+    /* EXTRA INTERACTIVE SECTION */
+
+    .more-about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .more-card {
+      background: linear-gradient(145deg, #fff0f5, #fffafd);
+      border: 1px solid #f4dce6;
+      border-radius: 22px;
+      padding: 25px;
+      transition: 0.3s;
+    }
+
+    .more-card:hover {
+      transform: translateY(-5px);
+      background: linear-gradient(145deg, #ffe3ed, #fff5f8);
+    }
+
+    .more-card .more-icon {
+      font-size: 30px;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .more-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      color: #854b64;
+      margin: 0 0 10px;
+    }
+
+    .more-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* CTA */
+
+    .about-cta {
+      margin-top: 80px;
+      padding: 40px;
+      background: linear-gradient(120deg, #fbdce8, #fff0f5);
+      border-radius: 27px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .about-cta-copy {
+      color: #795e6b;
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 540px;
+    }
+
+    .about-cta-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 20px;
+      background: var(--dark-pink);
+      color: white !important;
+      text-decoration: none;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #b84f76;
+      transform: translateY(-3px);
+    }
+
+    .button-secondary {
+      background: white;
+      color: var(--dark-pink) !important;
+      border: 1px solid #e9a1b9;
+    }
+
+    .button-secondary:hover {
+      background: #fff0f5;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      background: #fff0f5;
+      border-top: 1px solid #f4dce6;
+      padding: 25px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .footer-content p {
+      color: #806d76;
+      font-size: 12px;
+    }
+
+    .github-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--dark-pink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .github-link svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .about-hero-card,
+    .about-section,
+    .about-cta {
+      animation: fadeUp 0.7s ease both;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .about-hero-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .about-portrait {
+        max-width: 260px;
+      }
+
+      .about-portrait img {
+        height: 310px;
+      }
+
+      .skills-grid,
+      .more-about-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-nav {
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 0 5px;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .page-content {
+        padding-top: 30px;
+      }
+
+      .about-hero-card {
+        padding: 35px 20px;
+        border-radius: 25px;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stat {
+        text-align: left;
+      }
+
+      .about-section {
+        margin-top: 55px;
+      }
+
+      .achievement-grid,
+      .skills-grid,
+      .more-about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .achievement-card {
+        padding: 19px;
+      }
+
+      .achievement-score {
+        font-size: 23px;
+      }
+
+      .about-panel {
+        padding: 25px 18px;
+      }
+
+      .about-cta {
+        padding: 27px 20px;
+      }
+
+      .about-cta-actions {
+        width: 100%;
+      }
+
+      .button {
+        text-align: center;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
+  <!-- NAVIGATION -->
+
   <header class="site-header">
     <nav class="site-nav container" aria-label="Main navigation">
-      <a class="brand" href="index.html">My Portfolio</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+
+      <a class="brand" href="index.html">Shams Novruz ♡</a>
+
+      <button class="menu-toggle" type="button"
+        aria-expanded="false" aria-controls="primary-menu">
         <span class="sr-only">Toggle navigation</span>
         <span aria-hidden="true">☰</span>
       </button>
+
       <ul class="nav-links" id="primary-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html" aria-current="page">About</a></li>
         <li><a href="projects.html">Projects</a></li>
       </ul>
+
     </nav>
   </header>
 
   <main class="container page-content about-page">
+
+    <!-- HERO -->
+
     <section class="about-hero-card" aria-labelledby="about-title">
+
       <div class="about-portrait">
         <img src="images/Shams.jpeg" alt="Portrait of Shams Novruz">
       </div>
+
       <div class="about-intro">
-        <p class="about-eyebrow">Get to Know Me</p>
+
+        <p class="about-eyebrow">✦ Get to Know Me ✦</p>
+
         <h1 id="about-title">Hi, I'm Shams Novruz</h1>
-        <p class="about-lead">I am a first-year Mathematics student at ADA University. I am interested in developing my analytical thinking, improving my problem-solving skills, and gaining new academic knowledge.</p>
+
+        <p class="about-lead">
+          I am a first-year Mathematics student at ADA University.
+          I am interested in developing my analytical thinking,
+          improving my problem-solving skills, and gaining new
+          academic knowledge.
+        </p>
+
         <dl class="about-stats">
+
           <div class="about-stat">
-            <dt>Major</dt>
+            <dt>MAJOR</dt>
             <dd>BSc Mathematics</dd>
           </div>
+
           <div class="about-stat">
-            <dt>University</dt>
+            <dt>UNIVERSITY</dt>
             <dd>ADA University</dd>
           </div>
+
           <div class="about-stat">
-            <dt>Year</dt>
+            <dt>YEAR</dt>
             <dd>First Year</dd>
           </div>
+
         </dl>
+
       </div>
+
     </section>
 
+    <!-- EDUCATION -->
+
     <section class="about-section" aria-labelledby="education-title">
+
       <div class="about-section-heading">
-        <p class="about-eyebrow">Learning &amp; growth</p>
-        <h2 id="education-title">Education &amp; Academic Journey</h2>
+        <p class="about-eyebrow">Learning & Growth</p>
+        <h2 id="education-title">My Academic Journey</h2>
       </div>
+
       <div class="about-panel">
+
         <ol class="about-timeline">
+
           <li class="timeline-item">
-            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-marker"></span>
+
             <div class="timeline-content">
               <time class="timeline-label" datetime="2026">2026</time>
-              <p>Started my Bachelor of Science in Mathematics at ADA University.</p>
+              <p>
+                Started my Bachelor of Science in Mathematics
+                at ADA University.
+              </p>
             </div>
           </li>
+
           <li class="timeline-item">
-            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-marker"></span>
+
             <div class="timeline-content">
-              <span class="timeline-label">Academic background</span>
-              <p>Successfully completed Azerbaijan's university admission examination with a score of 650.4 out of 700.</p>
+              <span class="timeline-label">Academic Background</span>
+              <p>
+                Successfully completed Azerbaijan's university
+                admission examination with a score of
+                650.4 out of 700.
+              </p>
             </div>
           </li>
+
           <li class="timeline-item">
-            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-marker"></span>
+
             <div class="timeline-content">
-              <span class="timeline-label">English proficiency</span>
+              <span class="timeline-label">English Proficiency</span>
               <p>IELTS overall band score of 6.5.</p>
             </div>
           </li>
+
         </ol>
+
       </div>
+
     </section>
 
+    <!-- ACHIEVEMENTS -->
+
     <section class="about-section" aria-labelledby="achievements-title">
+
       <div class="about-section-heading">
-        <p class="about-eyebrow">Milestones</p>
-        <h2 id="achievements-title">Academic Achievements</h2>
+        <p class="about-eyebrow">Milestones & Achievements</p>
+        <h2 id="achievements-title">A Few Achievements</h2>
       </div>
+
       <div class="achievement-grid">
+
         <article class="achievement-card">
-          <span class="achievement-mark" aria-hidden="true">✦</span>
+
+          <span class="achievement-mark">✦</span>
+
           <div>
             <h3>IELTS Certificate</h3>
             <p>Overall Band Score</p>
           </div>
+
           <strong class="achievement-score">6.5</strong>
+
         </article>
+
         <article class="achievement-card">
-          <span class="achievement-mark" aria-hidden="true">✦</span>
+
+          <span class="achievement-mark">✦</span>
+
           <div>
             <h3>DİM Admission Score</h3>
             <p>University admission examination</p>
           </div>
-          <strong class="achievement-score">650.4 <span>/ 700</span></strong>
+
+          <strong class="achievement-score">
+            650.4 <span>/ 700</span>
+          </strong>
+
         </article>
+
       </div>
+
     </section>
 
+    <!-- SKILLS -->
+
     <section class="about-section" aria-labelledby="skills-title">
+
       <div class="about-section-heading">
-        <p class="about-eyebrow">What I bring</p>
-        <h2 id="skills-title">Skills &amp; Academic Strengths</h2>
+        <p class="about-eyebrow">What I Bring</p>
+        <h2 id="skills-title">Skills & Academic Strengths</h2>
       </div>
+
       <div class="skills-grid">
-        <article class="skill-card skill-card-math">
-          <span class="skill-icon" aria-hidden="true">∑</span>
-          <h3>Mathematics &amp; Problem Solving</h3>
+
+        <article class="skill-card">
+          <span class="skill-icon">∑</span>
+
+          <h3>Mathematics & Problem Solving</h3>
+
           <ul class="skill-list">
             <li>Mathematical Thinking</li>
             <li>Analytical Thinking</li>
             <li>Problem-Solving</li>
           </ul>
         </article>
+
         <article class="skill-card">
-          <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
-          <h3>Programming &amp; Technology</h3>
+          <span class="skill-icon">&lt;/&gt;</span>
+
+          <h3>Programming & Technology</h3>
+
           <ul class="skill-list">
             <li>Basic Python</li>
             <li>HTML</li>
             <li>CSS</li>
-            <li>Git &amp; GitHub</li>
+            <li>Git & GitHub</li>
           </ul>
         </article>
+
         <article class="skill-card">
-          <span class="skill-icon" aria-hidden="true">◈</span>
+          <span class="skill-icon">◈</span>
+
           <h3>Digital Skills</h3>
+
           <ul class="skill-list">
             <li>Microsoft Excel</li>
             <li>Data Organization</li>
             <li>Presentation Skills</li>
           </ul>
         </article>
+
       </div>
+
     </section>
+
+    <!-- A LITTLE MORE ABOUT ME -->
+
+    <section class="about-section" aria-labelledby="more-title">
+
+      <div class="about-section-heading">
+        <p class="about-eyebrow">Beyond the Classroom</p>
+        <h2 id="more-title">A Little More About Me ♡</h2>
+      </div>
+
+      <div class="more-about-grid">
+
+        <article class="more-card">
+          <span class="more-icon">📐</span>
+          <h3>My Academic Side</h3>
+          <p>
+            I enjoy exploring Mathematics, analytical thinking,
+            and different ways to approach problems.
+          </p>
+        </article>
+
+        <article class="more-card">
+          <span class="more-icon">💻</span>
+          <h3>Technology & Creativity</h3>
+          <p>
+            I enjoy learning about programming, technology,
+            and creating things through digital tools.
+          </p>
+        </article>
+
+        <article class="more-card">
+          <span class="more-icon">🌷</span>
+          <h3>Always Learning</h3>
+          <p>
+            I believe every new experience is an opportunity
+            to discover something different and improve myself.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- CTA -->
 
     <section class="about-cta" aria-label="Explore more">
+
       <div>
-        <p class="about-eyebrow">More to explore</p>
-        <p class="about-cta-copy">Thank you for visiting my portfolio. Feel free to explore my projects and learn more about my academic journey.</p>
+        <p class="about-eyebrow">Thank You for Visiting ♡</p>
+
+        <p class="about-cta-copy">
+          Every step is part of the journey. Feel free to explore
+          my projects and learn more about what I have been working on.
+        </p>
       </div>
+
       <div class="about-cta-actions">
-        <a class="button" href="projects.html">View My Projects</a>
-        <a class="button button-secondary" href="index.html">Back to Home</a>
+
+        <a class="button" href="projects.html">
+          Explore My Projects →
+        </a>
+
+        <a class="button button-secondary" href="index.html">
+          Back to Home
+        </a>
+
       </div>
+
     </section>
+
   </main>
 
+  <!-- FOOTER -->
+
   <footer class="site-footer">
+
     <div class="container footer-content">
-      <p>&copy; <span data-current-year></span> Shams Novruz. All rights reserved.</p>
-      <a class="github-link" href="https://github.com/ShamsNovruz/ShamsNovruz.github.io" aria-label="Visit my GitHub repository">
+
+      <p>
+        &copy; <span data-current-year></span>
+        Shams Novruz. All rights reserved.
+      </p>
+
+      <a class="github-link"
+         href="https://github.com/ShamsNovruz/ShamsNovruz.github.io"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Visit my GitHub repository">
+
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.74 2.48 3.93 1.76.1-.72.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
         </svg>
+
         <span>GitHub</span>
+
       </a>
+
     </div>
+
   </footer>
+
+  <script>
+    // Mobile navigation
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigationMenu = document.querySelector('.nav-links');
+
+    if (menuButton && navigationMenu) {
+      menuButton.addEventListener('click', () => {
+        const isExpanded =
+          menuButton.getAttribute('aria-expanded') === 'true';
+
+        menuButton.setAttribute('aria-expanded', String(!isExpanded));
+        navigationMenu.classList.toggle('is-open', !isExpanded);
+      });
+    }
+
+    // Automatically update footer year
+    const yearElement = document.querySelector('[data-current-year]');
+
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+  </script>
+
 </body>
 </html>
