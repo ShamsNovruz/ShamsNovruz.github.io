@@ -4,394 +4,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Games | Shams 🎀</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<title>My Game Corner | Shams 🎀</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap');
 
-:root {
-    --pink: #f5a9c5;
-    --dark-pink: #d8759d;
-    --light-pink: #fff0f6;
-    --cream: #fffafc;
-    --text: #765466;
+* {
+  box-sizing: border-box;
 }
 
 body {
-    font-family: 'Quicksand', sans-serif;
-    background: #fff7fa;
-    color: var(--text);
-    overflow-x: hidden;
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  color: #80536b;
+  background: linear-gradient(135deg, #fff5fa, #fce4ef, #fff0f6);
 }
 
-body::before {
-    content: "♡";
-    position: fixed;
-    top: 18%;
-    left: 5%;
-    font-size: 100px;
-    color: #f9dce8;
-    opacity: .5;
-    z-index: -1;
+header {
+  text-align: center;
+  padding: 30px 15px 15px;
 }
 
-body::after {
-    content: "✧";
-    position: fixed;
-    bottom: 10%;
-    right: 7%;
-    font-size: 130px;
-    color: #f6c9dc;
-    opacity: .5;
-    z-index: -1;
+.back {
+  display: inline-block;
+  color: #b76d91;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14px;
 }
 
-/* NAVBAR */
-
-nav {
-    width: 100%;
-    padding: 24px 9%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(255,255,255,.75);
-    backdrop-filter: blur(12px);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    border-bottom: 1px solid #f9e2eb;
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #d77fa7;
+  font-size: clamp(35px, 6vw, 55px);
+  font-weight: 400;
+  margin: 20px 0 5px;
 }
 
-.logo {
-    font-family: 'Pacifico', cursive;
-    font-size: 25px;
-    color: var(--dark-pink);
+.subtitle {
+  color: #a77b91;
+  font-size: 15px;
+  margin: 0;
 }
 
-nav ul {
-    display: flex;
-    gap: 30px;
-    list-style: none;
-}
-
-nav a {
-    text-decoration: none;
-    color: var(--text);
-    font-weight: 700;
-    transition: .3s;
-}
-
-nav a:hover,
-nav a.active {
-    color: var(--dark-pink);
-}
-
-/* HERO */
-
-.hero {
-    text-align: center;
-    padding: 85px 20px 55px;
-}
-
-.small-label {
-    display: inline-block;
-    background: #ffe5ef;
-    color: #c66b91;
-    padding: 9px 20px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 22px;
-}
-
-.hero h1 {
-    font-family: 'Pacifico', cursive;
-    font-size: clamp(38px, 7vw, 65px);
-    color: #d8759d;
-    margin-bottom: 18px;
-}
-
-.hero p {
-    max-width: 570px;
-    margin: auto;
-    line-height: 1.8;
-    font-size: 16px;
-    color: #98788a;
-}
-
-.doll {
-    font-size: 85px;
-    margin: 22px 0 5px;
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%,100% { transform: translateY(0) rotate(-3deg); }
-    50% { transform: translateY(-12px) rotate(3deg); }
-}
-
-/* GAME SECTION */
-
-.games-section {
-    max-width: 1050px;
-    margin: 30px auto 100px;
-    padding: 0 25px;
-}
-
-.section-title {
-    text-align: center;
-    font-family: 'Pacifico', cursive;
-    color: #d8759d;
-    font-size: 32px;
-    margin-bottom: 35px;
+.container {
+  width: min(900px, 92%);
+  margin: 35px auto 60px;
 }
 
 .game-card {
-    background: white;
-    border: 2px solid #f8dce8;
-    border-radius: 30px;
-    padding: 25px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    align-items: center;
-    box-shadow: 0 15px 40px rgba(213,126,163,.12);
-    transition: .3s;
+  background: #fffafd;
+  border: 3px solid white;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px #d99ab833;
 }
 
-.game-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 20px 45px rgba(213,126,163,.2);
+.game-banner {
+  min-height: 240px;
+  background: linear-gradient(135deg, #f8c9df, #fce7f1, #edc5e8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
 }
 
-.game-art {
-    min-height: 300px;
-    border-radius: 23px;
-    background: linear-gradient(145deg, #ffe5f0, #f8d9ff, #e6e8ff);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
+.game-banner .decor {
+  font-size: 55px;
+  margin-bottom: 12px;
 }
 
-.game-art .main-doll {
-    font-size: 105px;
-    animation: float 3s ease-in-out infinite;
-    z-index: 2;
-}
-
-.sparkle {
-    position: absolute;
-    color: white;
-    font-size: 30px;
-    animation: twinkle 2s infinite alternate;
-}
-
-.s1 { top: 25px; left: 35px; }
-.s2 { top: 55px; right: 40px; animation-delay: .5s; }
-.s3 { bottom: 35px; left: 55px; animation-delay: 1s; }
-.s4 { bottom: 25px; right: 45px; }
-
-@keyframes twinkle {
-    from { opacity: .4; transform: scale(.8); }
-    to { opacity: 1; transform: scale(1.2); }
-}
-
-.art-caption {
-    font-family: 'Pacifico', cursive;
-    color: #c66b91;
-    font-size: 21px;
-    margin-top: 10px;
-    z-index: 2;
+.game-banner h2 {
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: 32px;
+  color: #bd7095;
+  margin: 0;
 }
 
 .game-info {
-    padding: 15px 10px;
+  padding: 28px;
+  text-align: center;
 }
 
-.game-tag {
-    display: inline-block;
-    background: #fff0f6;
-    color: #c66b91;
-    border-radius: 20px;
-    padding: 7px 14px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 18px;
-}
-
-.game-info h2 {
-    font-family: 'Pacifico', cursive;
-    color: #d8759d;
-    font-size: 32px;
-    margin-bottom: 15px;
+.game-info h3 {
+  color: #bd7095;
+  font-size: 23px;
+  margin: 0 0 12px;
 }
 
 .game-info p {
-    color: #98788a;
-    line-height: 1.8;
-    font-size: 14px;
-    margin-bottom: 20px;
+  color: #9c7589;
+  line-height: 1.8;
+  font-size: 14px;
+  max-width: 620px;
+  margin: 0 auto 18px;
 }
 
-.features {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-bottom: 25px;
+.tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0 25px;
 }
 
-.features span {
-    background: #fff5f9;
-    border: 1px solid #f7dce8;
-    padding: 8px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #b76c8c;
+.tags span {
+  background: #fff0f6;
+  border: 1px solid #f4d1e1;
+  color: #b76d91;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .play-button {
-    display: inline-block;
-    text-decoration: none;
-    background: linear-gradient(135deg, #f3a9c5, #d8759d);
-    color: white;
-    padding: 15px 32px;
-    border-radius: 30px;
-    font-weight: 800;
-    font-size: 14px;
-    box-shadow: 0 8px 20px rgba(216,117,157,.25);
-    transition: .3s;
+  display: inline-block;
+  background: linear-gradient(135deg, #e99abd, #d77fa7);
+  color: white;
+  padding: 13px 32px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 14px;
+  box-shadow: 0 5px 15px #d77fa744;
+  transition: .25s;
 }
 
 .play-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(216,117,157,.35);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #d77fa766;
 }
 
-/* FOOTER */
+.note {
+  text-align: center;
+  margin-top: 28px;
+  color: #b58a9f;
+  font-size: 13px;
+}
 
 footer {
-    text-align: center;
-    padding: 30px 15px;
-    color: #b38b9e;
-    font-size: 13px;
-    border-top: 1px solid #f8e2eb;
+  text-align: center;
+  padding: 20px;
+  color: #bd8da4;
+  font-size: 12px;
 }
 
-footer span {
-    color: #d8759d;
-}
+@media(max-width:600px) {
+  .game-info {
+    padding: 23px 17px;
+  }
 
-/* RESPONSIVE */
-
-@media(max-width: 700px) {
-    nav {
-        padding: 18px 5%;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav ul {
-        gap: 17px;
-        font-size: 13px;
-    }
-
-    .game-card {
-        grid-template-columns: 1fr;
-        padding: 16px;
-    }
-
-    .game-art {
-        min-height: 250px;
-    }
-
-    .game-info h2 {
-        font-size: 27px;
-    }
+  .game-banner h2 {
+    font-size: 27px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-    <div class="logo">Shams ♡</div>
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="games.html" class="active">Games</a></li>
-    </ul>
-</nav>
-
-<header class="hero">
-    <div class="small-label">A LITTLE WORLD OF MY OWN</div>
-    <h1>My Game Corner</h1>
-    <p>
-        Welcome to my little magical corner! Here, creativity meets
-        adventure. Explore my mini worlds, collect some hearts,
-        and have a little fun. ♡
-    </p>
-    <div class="doll">🎀👧🏻</div>
+<header>
+  <a href="index.html" class="back">♡ Back to Home</a>
+  <h1>My Game Corner 🎀</h1>
+  <p class="subtitle">A little space for fun, creativity and dreams ✨</p>
 </header>
 
-<section class="games-section">
+<main class="container">
 
-    <h2 class="section-title">Choose Your Adventure ✧</h2>
+  <section class="game-card">
 
-    <div class="game-card">
-
-        <div class="game-art">
-            <span class="sparkle s1">✧</span>
-            <span class="sparkle s2">♡</span>
-            <span class="sparkle s3">✦</span>
-            <span class="sparkle s4">♡</span>
-
-            <div class="main-doll">👧🏻</div>
-            <div class="art-caption">Shams' Dreamland</div>
-        </div>
-
-        <div class="game-info">
-            <div class="game-tag">✧ MY PERSONAL ADVENTURE ✧</div>
-
-            <h2>Shams' Dreamland</h2>
-
-            <p>
-                This is not just a game — it's a little adventure
-                inspired by my own journey! Travel through magical
-                levels, discover my achievements, overcome challenges,
-                and make your way to the Dream Castle.
-            </p>
-
-            <div class="features">
-                <span>🎀 3 Magical Levels</span>
-                <span>♡ Collect Hearts</span>
-                <span>🏰 Dream Castle</span>
-                <span>✨ Personal Story</span>
-            </div>
-
-            <a href="spring-game.html" class="play-button">
-                Play Now ♡ →
-            </a>
-        </div>
-
+    <div class="game-banner">
+      <div class="decor">🎀 🌷 ⭐</div>
+      <h2>Shams' Dreamland</h2>
     </div>
 
-</section>
+    <div class="game-info">
+      <h3>Ready for an Adventure?</h3>
+
+      <p>
+        Welcome to my little gaming world! This game represents my journey,
+        achievements and dreams. Collect stars, overcome challenges,
+        complete three levels and finally reach the ADA Dream Castle!
+      </p>
+
+      <div class="tags">
+        <span>🌸 3 Levels</span>
+        <span>⭐ Collect Stars</span>
+        <span>🏰 ADA Castle</span>
+        <span>🎮 Platform Game</span>
+      </div>
+
+      <a href="spring-game.html" class="play-button">
+        Play Now ♡
+      </a>
+    </div>
+
+  </section>
+
+  <p class="note">
+    Made with love, dreams and a little bit of pink magic ✨
+  </p>
+
+</main>
 
 <footer>
-    Made with <span>♡</span> by Shams · 2026
+  © 2026 Shams Novruz · My Little Dreamland 💗
 </footer>
 
 </body>
