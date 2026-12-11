@@ -36,8 +36,6 @@
       margin: 0;
     }
 
-    /* NAVIGATION */
-
     .site-header {
       background: rgba(255,255,255,0.92);
       backdrop-filter: blur(12px);
@@ -80,15 +78,11 @@
       color: var(--dark-pink);
     }
 
-    /* PAGE */
-
     .page-content {
       max-width: 1150px;
       margin: auto;
       padding: 60px 25px 100px;
     }
-
-    /* INTRO */
 
     .projects-intro {
       position: relative;
@@ -145,8 +139,6 @@
       right: -35px;
     }
 
-    /* PROJECT CARDS */
-
     .projects-list {
       display: flex;
       flex-direction: column;
@@ -191,11 +183,6 @@
       margin-bottom: 15px;
     }
 
-    .project-number span {
-      color: #d9a5b8;
-      margin: 0 5px;
-    }
-
     .project-copy h2 {
       font-family: 'Playfair Display', serif;
       color: #75445a;
@@ -209,8 +196,6 @@
       font-size: 14px;
       line-height: 1.9;
     }
-
-    /* TAGS */
 
     .project-tags {
       display: flex;
@@ -229,8 +214,6 @@
       font-size: 11px;
       font-weight: 700;
     }
-
-    /* PROJECT IMAGES */
 
     .project-media-grid {
       display: grid;
@@ -274,8 +257,6 @@
       transform: scale(1.06);
     }
 
-    /* VIDEO */
-
     .video-preview {
       height: 190px;
       display: block;
@@ -304,8 +285,6 @@
     .video-preview:hover .play-button {
       transform: translate(-50%, -50%) scale(1.15);
     }
-
-    /* MOBILE */
 
     @media (max-width: 850px) {
       .project-card {
@@ -377,93 +356,6 @@
     </nav>
   </header>
 
-<<<<<<< HEAD
-  <main class="container page-content projects-page">
-    <section class="projects-intro" aria-labelledby="projects-title">
-      <p class="projects-badge">Creative &amp; Tech Showcase</p>
-      <h1 id="projects-title">My Projects</h1>
-      <p>Exploring hands-on hardware, robotics, and AI education through creative projects as a first-year Mathematics student at ADA University.</p>
-    </section>
-
-    <section class="project-showcase" aria-label="Project showcase">
-      <article class="showcase-card showcase-card--coral">
-        <div class="showcase-copy">
-          <span class="project-number" aria-hidden="true">01</span>
-          <h2>Digital Logic Gate Circuit</h2>
-          <p>A hands-on breadboard circuit exploring the fundamentals of digital logic gates.</p>
-          <ul class="project-tags" aria-label="Project categories">
-            <li>Hardware</li>
-            <li>Breadboard</li>
-            <li>Digital Logic</li>
-          </ul>
-        </div>
-        <div class="project-media-grid">
-          <figure class="project-media">
-            <figcaption class="media-label">PROJECT PHOTO</figcaption>
-            <img class="project-image" src="images/project1sekil.jpeg" alt="Digital logic circuit assembled on a breadboard">
-          </figure>
-          <figure class="project-media">
-            <figcaption class="media-label">YOUTUBE VIDEO</figcaption>
-            <a class="video-preview" href="https://youtu.be/rimhCHngNF4?si=liEy3EovL06OdcDZ" target="_blank" rel="noopener noreferrer" aria-label="Watch Digital Logic Gate Circuit on YouTube">
-              <img src="https://img.youtube.com/vi/rimhCHngNF4/hqdefault.jpg" alt="" loading="lazy">
-              <span class="play-button" aria-hidden="true">▶</span>
-            </a>
-          </figure>
-        </div>
-      </article>
-
-      <article class="showcase-card showcase-card--lavender">
-        <div class="showcase-copy">
-          <span class="project-number" aria-hidden="true">02</span>
-          <h2>Autonomous Path-Following Robot</h2>
-          <p>A team robotics project focused on programming a robot to follow a path autonomously.</p>
-          <ul class="project-tags" aria-label="Project categories">
-            <li>Robotics</li>
-            <li>Programming</li>
-            <li>Teamwork</li>
-          </ul>
-        </div>
-        <div class="project-media-grid">
-          <figure class="project-media">
-            <figcaption class="media-label">PROJECT PHOTO</figcaption>
-            <img class="project-image" src="images/project3sekil.jpeg" alt="Students working together on a hands-on robotics project">
-          </figure>
-          <figure class="project-media">
-            <figcaption class="media-label">YOUTUBE VIDEO</figcaption>
-            <a class="video-preview" href="https://youtu.be/8TAT2Y0SbP4?si=Pb1uV84wpKHgUN6b" target="_blank" rel="noopener noreferrer" aria-label="Watch Autonomous Path-Following Robot on YouTube">
-              <img src="https://img.youtube.com/vi/8TAT2Y0SbP4/hqdefault.jpg" alt="" loading="lazy">
-              <span class="play-button" aria-hidden="true">▶</span>
-            </a>
-          </figure>
-        </div>
-      </article>
-
-      <article class="showcase-card showcase-card--mint">
-        <div class="showcase-copy">
-          <span class="project-number" aria-hidden="true">03</span>
-          <h2>Hour of AI Student Workshop</h2>
-          <p>A collaborative student workshop introducing artificial intelligence through presentation and learning activities.</p>
-          <ul class="project-tags" aria-label="Project categories">
-            <li>AI Education</li>
-            <li>Presentation</li>
-            <li>Teamwork</li>
-          </ul>
-        </div>
-        <div class="project-media-grid">
-          <figure class="project-media">
-            <figcaption class="media-label">PROJECT PHOTO</figcaption>
-            <img class="project-image" src="images/project2sekil.jpeg" alt="Students attending a classroom presentation">
-          </figure>
-          <figure class="project-media">
-            <figcaption class="media-label">YOUTUBE VIDEO</figcaption>
-            <a class="video-preview" href="https://youtu.be/hgvsBvRmlqw?si=NRHxR7i_nBcgjaMy" target="_blank" rel="noopener noreferrer" aria-label="Watch Hour of AI Student Workshop on YouTube">
-              <img src="https://img.youtube.com/vi/hgvsBvRmlqw/hqdefault.jpg" alt="" loading="lazy">
-              <span class="play-button" aria-hidden="true">▶</span>
-            </a>
-          </figure>
-        </div>
-      </article>
-=======
   <main class="page-content projects-page">
 
     <section class="projects-intro" aria-labelledby="projects-title">
@@ -482,12 +374,9 @@
       <span class="intro-orbit intro-orbit-one" aria-hidden="true"></span>
       <span class="intro-orbit intro-orbit-two" aria-hidden="true"></span>
 
->>>>>>> ce33bd100f6759cb07e0cd69d4c20ab3584193b3
     </section>
 
     <section class="projects-list" aria-label="Featured projects">
-
-      <!-- PROJECT 1 -->
 
       <article class="project-card project-card-coral">
 
@@ -552,8 +441,6 @@
 
       </article>
 
-      <!-- PROJECT 2 -->
-
       <article class="project-card project-card-lavender">
 
         <div class="project-copy">
@@ -609,8 +496,6 @@
         </div>
 
       </article>
-
-      <!-- PROJECT 3 -->
 
       <article class="project-card project-card-mint">
 
@@ -672,7 +557,6 @@
 
   </main>
 
-<<<<<<< HEAD
   <footer class="site-footer">
     <div class="container footer-content">
       <p>&copy; <span data-current-year></span> Shams Novruz. All rights reserved.</p>
@@ -684,7 +568,6 @@
       </a>
     </div>
   </footer>
-=======
->>>>>>> ce33bd100f6759cb07e0cd69d4c20ab3584193b3
+
 </body>
 </html>
