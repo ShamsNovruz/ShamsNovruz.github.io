@@ -1,49 +1,495 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A personal portfolio website.">
-  <title>Home | Personal Portfolio</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shams Novruz - Personal Portfolio">
+<title>Home | Shams Novruz</title>
+
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Allura&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff5f8;
+  color: #71364f;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.site-header {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 248, 250, 0.88);
+  border-bottom: 1px solid #f5d5df;
+  backdrop-filter: blur(15px);
+}
+
+.site-nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 19px 30px;
+}
+
+.brand {
+  color: #853e5b !important;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px !important;
+  font-weight: 700;
+}
+
+.nav-links a {
+  color: #87465f !important;
+  font-weight: 600;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.nav-links a:hover {
+  color: #d65e88 !important;
+}
+
+.menu-toggle {
+  color: #87465f;
+}
+
+.page-content {
+  max-width: 1200px;
+  padding: 35px 30px 65px;
+}
+
+.hero {
+  position: relative;
+  min-height: 690px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  padding: 45px 15px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: #fce0e9;
+  border-radius: 50%;
+  right: 5%;
+  top: 12%;
+  z-index: -1;
+  filter: blur(2px);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  animation: appear 1s ease both;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #f9dce6;
+  color: #a34e70;
+  border-radius: 30px;
+  padding: 11px 19px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  color: #78374f;
+  font-size: clamp(48px, 6vw, 78px);
+  line-height: 1.12;
+  margin: 23px 0 0;
+}
+
+.hero h1 span {
+  display: block;
+  color: #d66d91;
+  font-family: 'Allura', cursive;
+  font-size: clamp(75px, 9vw, 115px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.lead {
+  color: #88596b;
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 1.9;
+  margin: 25px 0;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.main-button {
+  display: inline-block;
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #d96f94, #b94c76);
+  color: white !important;
+  border-radius: 35px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 8px 20px #d77c9c44;
+  transition: .3s;
+}
+
+.main-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #d77c9c66;
+}
+
+.second-button {
+  display: inline-block;
+  padding: 14px 23px;
+  border: 1.5px solid #d98ba6;
+  color: #a54e70 !important;
+  border-radius: 35px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.second-button:hover {
+  background: #f9e0e9;
+}
+
+.student-note {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 13px 19px;
+  background: #fffafb;
+  border: 1px solid #f3cbd9;
+  border-radius: 16px;
+  transform: rotate(-3deg);
+  box-shadow: 0 5px 15px #a54e7010;
+  font-size: 13px;
+  color: #95516b;
+}
+
+.photo-area {
+  position: relative;
+  min-height: 530px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: appear 1.2s ease both;
+}
+
+.photo-frame {
+  position: relative;
+  width: min(380px, 85%);
+  padding: 13px 13px 48px;
+  background: white;
+  border: 1px solid #f3d0dc;
+  border-radius: 12px;
+  transform: rotate(4deg);
+  box-shadow: 0 20px 45px #9d526d22;
+  transition: .4s;
+}
+
+.photo-frame:hover {
+  transform: rotate(0deg) translateY(-7px);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6px;
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 13px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'Allura', cursive;
+  color: #a84d70;
+  font-size: 27px;
+}
+
+.doll {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: #ffe5ed;
+  border: 4px solid white;
+  box-shadow: 0 7px 18px #a64c6c25;
+  font-size: 51px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.doll-one {
+  top: 25px;
+  left: 0;
+}
+
+.doll-two {
+  bottom: 35px;
+  left: 5px;
+  animation-delay: 1s;
+}
+
+.doll-three {
+  bottom: 0;
+  right: 0;
+  animation-delay: 2s;
+}
+
+.bow {
+  position: absolute;
+  color: #d96f94;
+  font-size: 54px;
+  z-index: 2;
+}
+
+.bow-one {
+  top: 25px;
+  right: 5px;
+  transform: rotate(15deg);
+}
+
+.bow-two {
+  bottom: 10px;
+  right: 20%;
+  font-size: 65px;
+  opacity: .65;
+}
+
+.sparkle {
+  position: absolute;
+  color: #d77b9b;
+  font-size: 35px;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 18%;
+  left: 5%;
+}
+
+.sparkle-two {
+  right: 0;
+  top: 45%;
+  animation-delay: 1s;
+}
+
+.heart {
+  position: absolute;
+  color: #d76f93;
+  font-size: 30px;
+}
+
+.heart-one {
+  top: 13%;
+  right: 20%;
+}
+
+.heart-two {
+  bottom: 19%;
+  left: 10%;
+}
+
+.site-footer {
+  background: #fce8ef;
+  border-top: 1px solid #f3d0dc;
+  color: #89536a;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.github-link {
+  color: #89536a !important;
+  text-decoration: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-13px) rotate(5deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: .5; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 750px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 35px;
+  }
+
+  .hero-text {
+    order: 1;
+  }
+
+  .photo-area {
+    order: 2;
+    min-height: 480px;
+  }
+
+  .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .student-note {
+    margin-top: 25px;
+  }
+
+  .photo-frame img {
+    height: 350px;
+  }
+
+  .doll-one {
+    left: 0;
+  }
+
+  .doll-three {
+    right: 0;
+  }
+
+  .footer-content {
+    justify-content: center;
+    text-align: center;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="site-header">
-    <nav class="site-nav container" aria-label="Main navigation">
-      <a class="brand" href="index.html">My Portfolio</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
-        <span class="sr-only">Toggle navigation</span>
-        <span aria-hidden="true">☰</span>
-      </button>
-      <ul class="nav-links" id="primary-menu">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="games.html">Games</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main class="container page-content">
-    <section class="hero">
-      <p class="eyebrow">Welcome to my portfolio</p>
-      <h1>Hello, I’m Shams.</h1>
-      <p class="lead">I’m a university student interested in technology, creativity, and learning by building.</p>
-      <a class="button" href="projects.html">Explore my projects</a>
-    </section>
-  </main>
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Main navigation">
+    <a class="brand" href="index.html">Shams ♡</a>
 
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p>&copy; <span data-current-year></span> Shams Novruz. All rights reserved.</p>
-      <a class="github-link" href="https://github.com/ShamsNovruz/ShamsNovruz.github.io" aria-label="Visit my GitHub repository">
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.74 2.48 3.93 1.76.1-.72.39-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
-        </svg>
-        <span>GitHub</span>
-      </a>
+    <button class="menu-toggle" type="button"
+      aria-expanded="false" aria-controls="primary-menu">
+      <span class="sr-only">Toggle navigation</span>
+      <span aria-hidden="true">☰</span>
+    </button>
+
+    <ul class="nav-links" id="primary-menu">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="games.html">Games</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container page-content">
+  <section class="hero">
+
+    <div class="hero-text">
+      <p class="eyebrow">✧ WELCOME TO MY LITTLE WORLD ✧</p>
+
+      <h1>
+        Hello, I'm
+        <span>Shams.</span>
+      </h1>
+
+      <p class="lead">
+        A university student interested in technology,
+        creativity, and learning by building.
+        Welcome to my little corner of the internet!
+      </p>
+
+      <div class="hero-buttons">
+        <a class="main-button" href="projects.html">
+          ✧ Explore my projects →
+        </a>
+
+        <a class="second-button" href="about.html">
+          About me ♡
+        </a>
+      </div>
+
+      <div class="student-note">
+        🎓 &nbsp; Mathematics Student at ADA University
+      </div>
     </div>
-  </footer>
+
+    <div class="photo-area">
+
+      <span class="sparkle sparkle-one">✦</span>
+      <span class="sparkle sparkle-two">✧</span>
+      <span class="heart heart-one">♡</span>
+      <span class="heart heart-two">♥</span>
+
+      <span class="bow bow-one">🎀</span>
+      <span class="bow bow-two">🎀</span>
+
+      <div class="doll doll-one">👩🏻‍🦱</div>
+      <div class="doll doll-two">👩🏻‍🦱</div>
+      <div class="doll doll-three">👩🏻‍🦱</div>
+
+      <div class="photo-frame">
+        <img src="images/shams-about.jpeg" alt="Shams Novruz">
+        <div class="photo-caption">A little bit of Shams ♡</div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <p>&copy; <span data-current-year></span> Shams Novruz. All rights reserved.</p>
+
+    <a class="github-link"
+      href="https://github.com/ShamsNovruz/ShamsNovruz.github.io"
+      aria-label="Visit my GitHub repository">
+      ♡ GitHub
+    </a>
+  </div>
+</footer>
+
 </body>
 </html>
